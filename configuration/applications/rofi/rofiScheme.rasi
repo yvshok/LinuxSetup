@@ -1,0 +1,103 @@
+configuration {
+  show-icons: false;
+  icon-theme: "Papirus";
+  display-run: "Finder Runnable :";
+}
+
+* {
+  font: "JetBrains Mono Bold 11";
+
+  bg-transparent: transparent;
+  bg-window: #242424;
+  bg-selected: #2673f3;
+  bg-alternate: transparent;
+
+  border-color-global: #4d4d4d;
+
+  text-primary: #FFFFFF;
+  text-secondary: #E0E0E0;
+  text-prompt: #FF9E64;
+
+  window-width-global: 550px;
+  window-height-global: 239px;
+  window-border-size: 1px;
+  window-border-radius: 3px;
+  window-border-color: @border-color-global;
+  window-background: @bg-window;
+  window-x-offset: 0px;
+  window-y-offset: 0px;
+
+  inputbar-padding-global: 4px 8px;
+  inputbar-spacing-global: 5px;
+  inputbar-valign-global: 0.5;
+
+  listview-lines-global: 10;
+  listview-columns-global: 1;
+  listview-padding-global: 4px;
+
+  element-padding-global: 0px 4px;
+  element-border-radius: 2px;
+  element-icon-margin-global: 0px 10px 0px 0px;
+
+  spacing-global: 0px;
+
+  color-window-bg: @window-background;
+  color-window-border: @window-border-color;
+  color-selected: @bg-selected;
+  color-text-normal: @text-secondary;
+
+  background-color: @bg-transparent;
+  text-color: @text-primary;
+  padding: @window-padding;
+  spacing: @spacing-global;
+  margin: @window-margin;
+}
+
+window {
+  background-color: @color-window-bg;
+  border-color: @color-window-border;
+  border-radius: @window-border-radius;
+  border: @window-border-size;
+  width: @window-width-global;
+  height: @window-height-global;
+  x-offset: @window-x-offset;
+  y-offset: @window-y-offset;
+}
+
+inputbar {
+  spacing: @inputbar-spacing-global;
+  padding: @inputbar-padding-global;
+  children: [ prompt, entry ];
+  border: 0 0 1px 0;
+  border-color: @window-border-color;
+}
+
+prompt, entry {
+  text-color: @text-prompt;
+  vertical-align: @inputbar-valign-global;
+}
+
+listview {
+  lines: @listview-lines-global;
+  columns: @listview-columns-global;
+  fixed-height: false;
+  padding: @listview-padding-global;
+}
+
+element {
+  padding: @element-padding-global;
+  border-radius: @element-border-radius;
+}
+
+element-icon { margin: @element-icon-margin-global; }
+
+element.selected.normal,
+element.selected.active,
+element.alternate.active { background-color: @color-selected; }
+
+element.alternate.normal { background-color: @bg-alternate; }
+
+element-text.normal { text-color: @color-text-normal; }
+
+element-text.selected,
+element-text.active.selected { text-color: @text-primary; }
